@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compress JPEG free, without uploading — keeps the colour profile</title>
+<meta name="description" content="Make JPEG photos smaller in your browser. Quality is searched per photo, usually 60–80% smaller, 12–14% smaller than TinyPNG at the same quality. Keeps the colour profile and orientation. No upload, no limit.">
+<link rel="canonical" href="https://weeimg.com/jpeg/">
+<meta property="og:title" content="Compress JPEG free, without uploading">
+<meta property="og:description" content="Runs in your browser. No upload, no sign-up, no limit.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="weeimg">
+<meta property="og:image" content="https://weeimg.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="weeimg: smaller images, nothing uploaded">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131312" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!--i18n-->
+</head>
+<body data-output="auto">
+
+<header>
+  <a class="brand" href="/"><img src="/logo.svg" alt="weeimg" width="98" height="22"></a>
+  <nav>
+    <a href="/png/">PNG</a>
+    <a href="/jpeg/" aria-current="page">JPEG</a>
+    <a href="/webp/">WebP</a>
+  </nav>
+  <!--lang-->
+</header>
+
+<main>
+  <h1>Compress JPEG photos — re-encoded at the lowest quality that still looks right.</h1>
+
+  <div class="drop" id="drop" role="button" tabindex="0" aria-describedby="drop-spec" aria-label="Drop JPEG files here, or press Enter to choose files">
+    <p class="drop-line">Drop JPEG photos here</p>
+    <p class="drop-hint">or click to browse, or paste</p>
+    <p class="drop-spec" id="drop-spec">PNG or JPEG, up to 40 megapixels each</p>
+  </div>
+  <input type="file" id="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" multiple hidden>
+
+  <p class="privacy">Compressed on this device. Your images are never uploaded.</p>
+
+  <section class="results" id="results" hidden>
+    <div class="summary">
+      <span class="total" id="total" role="status"></span>
+      <button class="btn primary" type="button" id="download-all" hidden>Download all</button>
+    </div>
+    <ul class="list" id="list"></ul>
+  </section>
+
+  <div class="prose">
+    <h2>What happens to a JPEG</h2>
+    <p>The photo is decoded, then re-encoded with mozjpeg — Mozilla's encoder, with a table tuned for perceived quality rather than peak signal-to-noise — at the lowest quality that keeps the target. Each attempt is scored with SSIMULACRA2 and the search walks down until it would go below target, so you get the smallest file that still passes.</p>
+    <p>Big photos get a slightly lower quality than small ones, because a large image is usually seen scaled down, where the difference is not visible. That is the same judgement TinyPNG makes; unlike TinyPNG, this keeps a colour profile that is not sRGB, and keeps the orientation, so a photo shot in Display P3 or held sideways survives the trip. The rest of the camera metadata is dropped.</p>
+    <p>The output is never bigger than the input: if re-encoding does not help, you get the original back.</p>
+
+    <h2>Questions</h2>
+    <p><strong>Does it strip EXIF?</strong> Yes, except orientation and a non-sRGB colour profile. EXIF carries GPS coordinates and camera serial numbers; keeping it is rarely what you want from a compressor.</p>
+    <p><strong>Will it fix a photo that is already compressed to death?</strong> It will not make it worse, but there is little left to remove — expect single-digit percentages.</p>
+    <p><strong>Can I convert to WebP instead?</strong> Yes, <a href="/webp/">on the WebP page</a> — at the same automatic quality, turned upright.</p>
+  </div>
+</main>
+
+<footer>
+  <span>Compressed on your device.</span>
+  <span class="spacer"></span>
+  <a href="/licenses/">Licenses</a>
+  <a href="https://github.com/heydeer/pngdeer" rel="noopener">Source</a>
+  <a href="https://riffael.com/en/">Made by Riffael</a>
+</footer>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

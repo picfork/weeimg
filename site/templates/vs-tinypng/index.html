@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TinyPNG alternative: no upload, no 20-image cap — weeimg</title>
+<meta name="description" content="Same job as TinyPNG, different machine: compression runs in your tab as WebAssembly. Nothing is uploaded, there is no 20-compression session cap and no 5 MB per-image limit.">
+<link rel="canonical" href="https://weeimg.com/vs-tinypng/">
+<meta property="og:title" content="TinyPNG, but the compression happens on your machine">
+<meta property="og:description" content="No upload, no 20-image session cap, no 5 MB per-image limit. Runs in the tab.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="weeimg">
+<meta property="og:image" content="https://weeimg.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="weeimg: smaller images, nothing uploaded">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131312" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body data-output="auto">
+
+<header>
+  <a class="brand" href="/"><img src="/logo.svg" alt="weeimg" width="98" height="22"></a>
+  <nav>
+    <a href="/png/">PNG</a>
+    <a href="/jpeg/">JPEG</a>
+    <a href="/webp/">WebP</a>
+  </nav>
+</header>
+
+<main>
+  <h1>TinyPNG, but the compression happens on your machine.</h1>
+
+  <div class="drop slim" id="drop" role="button" tabindex="0" aria-describedby="drop-spec" aria-label="Drop images here, or press Enter to choose files">
+    <p class="drop-line">Drop images here</p>
+    <p class="drop-hint">or click to browse, or paste</p>
+    <p class="drop-spec" id="drop-spec">PNG or JPEG, up to 40 megapixels each</p>
+  </div>
+  <input type="file" id="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" multiple hidden>
+
+  <p class="privacy">Compressed on this device. Your images are never uploaded.</p>
+
+  <section class="results" id="results" hidden>
+    <div class="summary">
+      <span class="total" id="total" role="status"></span>
+      <button class="btn primary" type="button" id="download-all" hidden>Download all</button>
+    </div>
+    <ul class="list" id="list"></ul>
+  </section>
+
+  <div class="prose wide">
+    <table class="spec">
+      <thead><tr><th></th><th class="us">This site</th><th>TinyPNG web</th></tr></thead>
+      <tbody>
+        <tr><td>Cost</td><td class="us">Free, no account</td><td>$0 for 20 compressions per session; $3.25/month (Pro) or $12.42/month (Ultra), billed annually</td></tr>
+        <tr><td>Runs on</td><td class="us">Your machine — WebAssembly in a worker</td><td>Tinify's servers</td></tr>
+        <tr><td>What gets uploaded</td><td class="us">Nothing</td><td>Every image, up and back down</td></tr>
+        <tr><td>Free tier</td><td class="us">No cap; 40 megapixels per image</td><td>20 compressions per session, 5 MB per image, 3 format conversions</td></tr>
+        <tr><td>Paid tier gets</td><td class="us">—</td><td>75 MB per image (Pro) or 150 MB (Ultra), unlimited compressions</td></tr>
+        <tr><td>Batch</td><td class="us">Everything you drop, one ZIP out</td><td>20 per session; folder upload on Ultra</td></tr>
+        <tr><td>Output</td><td class="us">PNG stays PNG, JPEG stays JPEG, WebP on request</td><td>PNG, JPEG, WebP, AVIF</td></tr>
+        <tr><td>Picking the quality</td><td class="us">Automatic, scored per image against a perceptual target</td><td>Automatic, with an analyzer report on every tier</td></tr>
+        <tr><td>Source</td><td class="us">pngdeer, MIT</td><td>Closed</td></tr>
+      </tbody>
+    </table>
+
+    <h2>The limit that bites is the one on the server</h2>
+    <p>Twenty compressions per session, 5 MB per image. Neither number exists because PNG is hard; both exist because someone else's CPU and bandwidth are finite. On this page the ceiling is your machine's memory — 40 megapixels per image, or 30 across all frames of an animation — which means a 6 MB screenshot from a 4K display is not a special case and a folder of two hundred assets is a single drop.</p>
+    <p>Nothing is uploaded, so nothing waits on an uplink. A 3.8 MB photo finishes in about six seconds on a laptop — all of it spent searching palettes, none of it waiting on a network — and the result is byte-identical to what the <a href="https://github.com/heydeer/pngdeer" rel="noopener">command line tool</a> writes.</p>
+
+    <h2>How the output compares</h2>
+    <p>At the same measured quality the median image comes out 8–12% smaller than TinyPNG's PNG and 12–14% smaller than its JPEG. Both tools do the same kind of thing — reduce to a palette, then re-encode — but this one searches palette sizes from 2 to 256, with and without dithering, scores every candidate with SSIMULACRA2, and keeps the smallest file that still clears the target. In the 180-image benchmark behind this site, that search averages +1.7 points against TinyPNG and reaches the target on 67 of the 71 held-out images.</p>
+
+    <h2>When TinyPNG is the better tool</h2>
+    <p>AVIF output, an API with resize and crop, a WordPress plugin that chews through a whole media library, a CDN in front of your assets. Their product is built for pipelines and servers, and if that is your job then it is aimed at you. A file over 40 megapixels is also beyond this page — a 20000-pixel-wide stitched scan belongs in a server-side tool. Everything smaller, compressed once or watched as it happens, does not need a round trip.</p>
+    <p>Plan limits and prices above were read off tinify.com on 31 October 2026. They change; check theirs before you decide.</p>
+    <p>The same facts for <a href="/vs-squoosh/">Squoosh</a> and <a href="/vs-iloveimg/">iLoveIMG</a>.</p>
+  </div>
+</main>
+
+<footer>
+  <span>Compressed on your device.</span>
+  <span class="spacer"></span>
+  <a href="/licenses/">Licenses</a>
+  <a href="https://github.com/heydeer/pngdeer" rel="noopener">Source</a>
+  <a href="https://riffael.com/en/">Made by Riffael</a>
+</footer>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

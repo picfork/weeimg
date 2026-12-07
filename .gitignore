@@ -1,0 +1,31 @@
+# 密钥：部署 Token 只放本机
+.env
+.env.local
+# 依赖与构建产物
+node_modules/
+site/dist/
+.wrangler/
+scripts/.probe.log
+# 本机工具数据
+.workbuddy/
+.code-review-graph/
+.claude/settings.local.json
+.DS_Store
+# 由 scripts/build-i18n.mjs 从 site/templates 生成（见 README），每次构建重新写
+site/index.html
+site/.i18n-entries.json
+site/png/
+site/jpeg/
+site/webp/
+site/zh/
+site/ja/
+site/ko/
+site/de/
+site/fr/
+site/es/
+site/pt/
+site/ru/
+site/vs-tinypng/
+site/vs-squoosh/
+site/vs-iloveimg/
+site/licenses/

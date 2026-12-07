@@ -1,0 +1,13 @@
+{
+  "locales": [
+    { "code": "en", "lang": "en", "prefix": "", "label": "English", "short": "EN" },
+    { "code": "zh", "lang": "zh-CN", "prefix": "zh", "label": "中文（简体）", "short": "中文" },
+    { "code": "ja", "lang": "ja", "prefix": "ja", "label": "日本語", "short": "日本語" },
+    { "code": "ko", "lang": "ko", "prefix": "ko", "label": "한국어", "short": "KO" },
+    { "code": "de", "lang": "de", "prefix": "de", "label": "Deutsch", "short": "DE" },
+    { "code": "fr", "lang": "fr", "prefix": "fr", "label": "Français", "short": "FR" },
+    { "code": "es", "lang": "es", "prefix": "es", "label": "Español", "short": "ES" },
+    { "code": "pt", "lang": "pt-BR", "prefix": "pt", "label": "Português (Brasil)", "short": "PT" },
+    { "code": "ru", "lang": "ru", "prefix": "ru", "label": "Русский", "short": "RU" }
+  ]
+}

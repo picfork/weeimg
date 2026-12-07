@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site",
+      "runtimeExecutable": "site/node_modules/.bin/vite",
+      "runtimeArgs": ["site", "--port", "5173", "--strictPort"],
+      "port": 5173
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compress PNG, JPEG and WebP free — in your browser, nothing uploaded</title>
+<meta name="description" content="Drop PNG, JPEG or APNG files to make them smaller. Runs entirely in your browser: no upload, no sign-up, no file limit, no quality slider. Usually 45–75% smaller.">
+<link rel="canonical" href="https://weeimg.com/">
+<meta property="og:title" content="Compress PNG, JPEG and WebP free, in your browser">
+<meta property="og:description" content="Nothing is uploaded. No sign-up, no limit. Usually 45–75% smaller.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="weeimg">
+<meta property="og:image" content="https://weeimg.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="weeimg: smaller images, nothing uploaded">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131312" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!--i18n-->
+</head>
+<body data-output="auto">
+
+<header>
+  <a class="brand" href="/"><img src="/logo.svg" alt="weeimg" width="98" height="22"></a>
+  <nav>
+    <a href="/png/">PNG</a>
+    <a href="/jpeg/">JPEG</a>
+    <a href="/webp/">WebP</a>
+  </nav>
+  <!--lang-->
+</header>
+
+<main>
+  <h1>Compress PNG and JPEG, or convert to WebP — free, in your browser.</h1>
+
+  <div class="drop" id="drop" role="button" tabindex="0" aria-describedby="drop-spec" aria-label="Drop images here, or press Enter to choose files">
+    <p class="drop-line">Drop images here</p>
+    <p class="drop-hint">or click to browse, or paste</p>
+    <p class="drop-spec" id="drop-spec">PNG or JPEG, up to 40 megapixels each</p>
+  </div>
+  <input type="file" id="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" multiple hidden>
+
+  <p class="privacy">Compressed on this device. Your images are never uploaded.</p>
+
+  <section class="results" id="results" hidden>
+    <div class="summary">
+      <span class="total" id="total" role="status"></span>
+      <button class="btn primary" type="button" id="download-all" hidden>Download all</button>
+    </div>
+    <ul class="list" id="list"></ul>
+  </section>
+
+  <div class="prose">
+    <h2>How it works</h2>
+    <p>For each image the compressor searches palette sizes from 2 to 256 colours, with and without dithering, scores every candidate with SSIMULACRA2 — a perceptual metric where 90 is indistinguishable from the original at 1:1 — and keeps the smallest file that still looks right. There is no quality slider, because picking the quality is the part you should not have to do.</p>
+    <p>It runs as WebAssembly in a worker thread, using every core of your machine. That is why there is no upload step and no file limit: the work happens on hardware you already paid for.</p>
+
+    <h2>Against some other compressors</h2>
+    <p>180 PNGs — icons, UI screenshots, illustrations, photos, cut-outs, 3D renders — scored with SSIMULACRA2. Each other tool got its best of ten settings per image, picked after the fact. Figures are from the 71 images held out of tuning.</p>
+    <table>
+      <thead><tr><th>Compressor</th><th>Points vs TinyPNG</th><th>Images reached</th></tr></thead>
+      <tbody>
+        <tr><td class="us">This site</td><td class="us">+1.7</td><td class="us">67 / 71</td></tr>
+        <tr><td>TinyPNG</td><td>0</td><td>71 / 71</td></tr>
+        <tr><td>pngquant</td><td>0.0</td><td>53 / 71</td></tr>
+        <tr><td>quantizr</td><td>−0.1</td><td>39 / 71</td></tr>
+        <tr><td>ImageMagick</td><td>−11.3</td><td>3 / 71</td></tr>
+        <tr><td>Pillow</td><td>−16.8</td><td>4 / 71</td></tr>
+      </tbody>
+    </table>
+    <p>At the same quality, the median image comes out 8–12% smaller than TinyPNG's PNG and 12–14% smaller than its JPEG. Benchmarks and source: <a href="https://github.com/heydeer/pngdeer" rel="noopener">pngdeer</a>, MIT licensed.</p>
+    <p>Compared in detail: <a href="/vs-tinypng/">TinyPNG</a>, <a href="/vs-squoosh/">Squoosh</a>, <a href="/vs-iloveimg/">iLoveIMG</a>.</p>
+
+    <h2>Questions</h2>
+    <p><strong>Is there a file limit?</strong> 40 megapixels per image, and 30 megapixels in total for an animated PNG. That ceiling is the browser's memory, not a quota. Everything else is unlimited and free.</p>
+    <p><strong>Where do my images go?</strong> Nowhere. There is no server that receives them; the page has no upload code. You can watch it work with the network panel open.</p>
+    <p><strong>What comes out?</strong> PNG stays PNG, JPEG stays JPEG, and animated PNG keeps its frames and timing. <a href="/webp/">The WebP page</a> turns either into WebP instead.</p>
+    <p><strong>Is it really the same as the command line tool?</strong> Yes — the same Rust code compiled twice, which is why the browser and the CLI write identical bytes.</p>
+  </div>
+</main>
+
+<footer>
+  <span>Compressed on your device.</span>
+  <span class="spacer"></span>
+  <a href="/licenses/">Licenses</a>
+  <a href="https://github.com/heydeer/pngdeer" rel="noopener">Source</a>
+  <a href="https://riffael.com/en/">Made by Riffael</a>
+</footer>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

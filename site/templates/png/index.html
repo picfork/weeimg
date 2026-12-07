@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compress PNG free, unlimited, without uploading — weeimg</title>
+<meta name="description" content="Make PNG files smaller in your browser. Lossy palette compression scored with SSIMULACRA2, usually 45–75% smaller, often 8–12% smaller than TinyPNG at the same quality. No upload, no limit.">
+<link rel="canonical" href="https://weeimg.com/png/">
+<meta property="og:title" content="Compress PNG free, unlimited, without uploading">
+<meta property="og:description" content="Runs in your browser. No upload, no sign-up, no limit.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="weeimg">
+<meta property="og:image" content="https://weeimg.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="weeimg: smaller images, nothing uploaded">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131312" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!--i18n-->
+</head>
+<body data-output="auto">
+
+<header>
+  <a class="brand" href="/"><img src="/logo.svg" alt="weeimg" width="98" height="22"></a>
+  <nav>
+    <a href="/png/" aria-current="page">PNG</a>
+    <a href="/jpeg/">JPEG</a>
+    <a href="/webp/">WebP</a>
+  </nav>
+  <!--lang-->
+</header>
+
+<main>
+  <h1>Compress PNG files — palette search instead of a quality slider.</h1>
+
+  <div class="drop" id="drop" role="button" tabindex="0" aria-describedby="drop-spec" aria-label="Drop PNG files here, or press Enter to choose files">
+    <p class="drop-line">Drop PNG files here</p>
+    <p class="drop-hint">or click to browse, or paste</p>
+    <p class="drop-spec" id="drop-spec">PNG or JPEG, up to 40 megapixels each</p>
+  </div>
+  <input type="file" id="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" multiple hidden>
+
+  <p class="privacy">Compressed on this device. Your images are never uploaded.</p>
+
+  <section class="results" id="results" hidden>
+    <div class="summary">
+      <span class="total" id="total" role="status"></span>
+      <button class="btn primary" type="button" id="download-all" hidden>Download all</button>
+    </div>
+    <ul class="list" id="list"></ul>
+  </section>
+
+  <div class="prose">
+    <h2>What happens to a PNG</h2>
+    <p>Most PNGs are 24-bit or 32-bit images holding a handful of distinct colours — screenshots, icons, flat illustrations, logos. Storing those as full-colour pixels wastes most of the file. The compressor rewrites them as palette images: 2 to 256 colours, each chosen and mapped by search rather than guesswork.</p>
+    <p>Each candidate is scored with SSIMULACRA2 against the original, colours are matched in Oklab so a shift in hue costs what it actually looks like, smooth gradients are dithered, and transparent pixels are judged over both a light and a dark background — the two places a cut-out gets pasted. The smallest file that clears the quality target wins.</p>
+
+    <h2>What it does not do</h2>
+    <p>It will not touch a PNG that is already optimal: if no smaller file clears the target, the original comes back unchanged, which is why some rows report 0%. Images with more than 256 distinct colours lose a little accuracy — that is the trade the palette makes, and the quality score is what keeps it invisible at 1:1.</p>
+    <p>Animated PNGs are handled: every frame shares one palette and keeps the target, and the timing of the animation is preserved.</p>
+
+    <h2>Questions</h2>
+    <p><strong>Is it lossless?</strong> No, it is lossy — but at a quality chosen per image so that it is indistinguishable from the original at normal size. If you need a byte-exact PNG, this is the wrong tool.</p>
+    <p><strong>How big can a file be?</strong> 40 megapixels, or 30 megapixels across all frames of an animation. That is the browser's memory limit, not a quota.</p>
+    <p><strong>Can I compress a JPEG here?</strong> Yes, drop it in — or use <a href="/jpeg/">the JPEG page</a>. To convert instead, use <a href="/webp/">WebP</a>.</p>
+  </div>
+</main>
+
+<footer>
+  <span>Compressed on your device.</span>
+  <span class="spacer"></span>
+  <a href="/licenses/">Licenses</a>
+  <a href="https://github.com/heydeer/pngdeer" rel="noopener">Source</a>
+  <a href="https://riffael.com/en/">Made by Riffael</a>
+</footer>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

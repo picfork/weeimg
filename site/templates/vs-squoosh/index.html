@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squoosh alternative for whole folders — weeimg</title>
+<meta name="description" content="Squoosh compresses one image at a time and asks you to pick a quality. This takes a folder in one drop, picks the quality itself, and keeps the format. Both run entirely in the browser.">
+<link rel="canonical" href="https://weeimg.com/vs-squoosh/">
+<meta property="og:title" content="Squoosh, for when you have a folder instead of an image">
+<meta property="og:description" content="Same in-browser model, no upload. The difference is batch, and who picks the quality.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="weeimg">
+<meta property="og:image" content="https://weeimg.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="weeimg: smaller images, nothing uploaded">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131312" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body data-output="auto">
+
+<header>
+  <a class="brand" href="/"><img src="/logo.svg" alt="weeimg" width="98" height="22"></a>
+  <nav>
+    <a href="/png/">PNG</a>
+    <a href="/jpeg/">JPEG</a>
+    <a href="/webp/">WebP</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Squoosh, for when you have a folder instead of an image.</h1>
+
+  <div class="drop slim" id="drop" role="button" tabindex="0" aria-describedby="drop-spec" aria-label="Drop images here, or press Enter to choose files">
+    <p class="drop-line">Drop images here</p>
+    <p class="drop-hint">or click to browse, or paste</p>
+    <p class="drop-spec" id="drop-spec">PNG or JPEG, up to 40 megapixels each</p>
+  </div>
+  <input type="file" id="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" multiple hidden>
+
+  <p class="privacy">Compressed on this device. Your images are never uploaded.</p>
+
+  <section class="results" id="results" hidden>
+    <div class="summary">
+      <span class="total" id="total" role="status"></span>
+      <button class="btn primary" type="button" id="download-all" hidden>Download all</button>
+    </div>
+    <ul class="list" id="list"></ul>
+  </section>
+
+  <div class="prose wide">
+    <table class="spec">
+      <thead><tr><th></th><th class="us">This site</th><th>Squoosh</th></tr></thead>
+      <tbody>
+        <tr><td>Cost</td><td class="us">Free, no account</td><td>Free, no account</td></tr>
+        <tr><td>Runs on</td><td class="us">Your machine — WebAssembly in a worker</td><td>Your machine — WebAssembly</td></tr>
+        <tr><td>What gets uploaded</td><td class="us">Nothing</td><td>Nothing</td></tr>
+        <tr><td>Files per drop</td><td class="us">As many as you like, one ZIP out</td><td>One</td></tr>
+        <tr><td>Picking the quality</td><td class="us">Automatic, per image</td><td>Manual slider — you compare and decide</td></tr>
+        <tr><td>Encoders</td><td class="us">pngdeer for PNG, mozjpeg, libwebp</td><td>MozJPEG, OxiPNG, WebP, AVIF, JPEG XL (beta)</td></tr>
+        <tr><td>Format</td><td class="us">Stays as it is; WebP on request</td><td>Whatever you pick in the right-hand menu</td></tr>
+        <tr><td>Resize, palette reduction</td><td class="us">No</td><td>Yes</td></tr>
+        <tr><td>Before-and-after view</td><td class="us">Click a thumbnail to flip between the two</td><td>A divider you drag across the image</td></tr>
+      </tbody>
+    </table>
+
+    <h2>One is a workbench, the other is a queue</h2>
+    <p>Squoosh exists to show you what an encoder does. It hands you MozJPEG's quality dial, OxiPNG's effort level, AVIF's chroma subsampling, and a divider you drag across the image to hunt for the moment quality breaks. That is genuinely useful, and it comes with one image at a time: the whole design assumes you are going to look.</p>
+    <p>This page assumes the opposite. Thirty screenshots from a design review, two hundred product photos, a folder of icons — you are not going to drag a divider across each one. So there is no slider: the palette search scores every candidate with SSIMULACRA2, a metric where 90 means indistinguishable from the original at 1:1, and keeps the smallest file that clears that bar. Everything you drop goes into one list and comes back as one ZIP.</p>
+
+    <h2>What you give up</h2>
+    <p>Control over the output format, and the encoders' own settings. If you need AVIF, or JPEG XL, or a resize to 1200 pixels wide as part of the same pass, Squoosh does that and this does not. For choosing a codec by hand — or learning how one behaves — Squoosh is still the right window to open.</p>
+    <p>The same facts for <a href="/vs-tinypng/">TinyPNG</a> and <a href="/vs-iloveimg/">iLoveIMG</a>.</p>
+  </div>
+</main>
+
+<footer>
+  <span>Compressed on your device.</span>
+  <span class="spacer"></span>
+  <a href="/licenses/">Licenses</a>
+  <a href="https://github.com/heydeer/pngdeer" rel="noopener">Source</a>
+  <a href="https://riffael.com/en/">Made by Riffael</a>
+</footer>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

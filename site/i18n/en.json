@@ -1,0 +1,27 @@
+{
+  "ui": {
+    "language": "Language",
+    "addMore": "Add more images",
+    "downloadAll": "Download all",
+    "downloadAllLeft": "Download all ({n} left)",
+    "download": "Download",
+    "downloadAria": "Download {name}",
+    "compressing": "compressing…",
+    "imagesOne": "{n} image",
+    "imagesMany": "{n} images",
+    "failedMany": "{n} failed",
+    "failed": "Failed",
+    "compareAria": "Compare {name} before and after",
+    "altOriginal": "Original: {name}",
+    "altCompressed": "Compressed: {name}",
+    "original": "Original, {size}",
+    "compressed": "Compressed, {size}",
+    "close": "Close",
+    "versions": "Version shown",
+    "errCompress": "Could not compress this image ({code}). Reload the page and add it again.",
+    "errType": "Only PNG and JPEG files can be compressed. Save it as one of those and add it again.",
+    "tapChoose": "Tap to choose images",
+    "tapChooseWebp": "Tap to choose images to convert",
+    "tooMany": "Stopped at {n} files. Drop the rest in a second batch."
+  }
+}

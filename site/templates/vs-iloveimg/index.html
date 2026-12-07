@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iLoveIMG alternative that never uploads — weeimg</title>
+<meta name="description" content="iLoveIMG sends every file to its servers and caps the free tier at 30 images or 200 MB per task. This compresses in the browser: nothing uploaded, no per-task count, no account.">
+<link rel="canonical" href="https://weeimg.com/vs-iloveimg/">
+<meta property="og:title" content="iLoveIMG, without the upload">
+<meta property="og:description" content="Nothing leaves your device. No 30-image task cap, no account, no queue.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="weeimg">
+<meta property="og:image" content="https://weeimg.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="weeimg: smaller images, nothing uploaded">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131312" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body data-output="auto">
+
+<header>
+  <a class="brand" href="/"><img src="/logo.svg" alt="weeimg" width="98" height="22"></a>
+  <nav>
+    <a href="/png/">PNG</a>
+    <a href="/jpeg/">JPEG</a>
+    <a href="/webp/">WebP</a>
+  </nav>
+</header>
+
+<main>
+  <h1>iLoveIMG, without the upload.</h1>
+
+  <div class="drop slim" id="drop" role="button" tabindex="0" aria-describedby="drop-spec" aria-label="Drop images here, or press Enter to choose files">
+    <p class="drop-line">Drop images here</p>
+    <p class="drop-hint">or click to browse, or paste</p>
+    <p class="drop-spec" id="drop-spec">PNG or JPEG, up to 40 megapixels each</p>
+  </div>
+  <input type="file" id="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" multiple hidden>
+
+  <p class="privacy">Compressed on this device. Your images are never uploaded.</p>
+
+  <section class="results" id="results" hidden>
+    <div class="summary">
+      <span class="total" id="total" role="status"></span>
+      <button class="btn primary" type="button" id="download-all" hidden>Download all</button>
+    </div>
+    <ul class="list" id="list"></ul>
+  </section>
+
+  <div class="prose wide">
+    <table class="spec">
+      <thead><tr><th></th><th class="us">This site</th><th>iLoveIMG</th></tr></thead>
+      <tbody>
+        <tr><td>Cost</td><td class="us">Free</td><td>Free tier; Premium from $4/month billed yearly ($7 monthly)</td></tr>
+        <tr><td>Runs on</td><td class="us">Your machine — WebAssembly in a worker</td><td>iLoveIMG's servers</td></tr>
+        <tr><td>What gets uploaded</td><td class="us">Nothing</td><td>Every file. iLoveIMG says normal files are deleted within two hours</td></tr>
+        <tr><td>Free tier</td><td class="us">No cap; 40 megapixels per image</td><td>30 images or 200 MB per task for compression</td></tr>
+        <tr><td>Premium tier gets</td><td class="us">—</td><td>120 images or 4 GB per task, no ads, AI tools</td></tr>
+        <tr><td>Batch</td><td class="us">Everything you drop, one ZIP out</td><td>Up to 30 images per task on the free tier</td></tr>
+        <tr><td>Account</td><td class="us">Never</td><td>Needed for Premium</td></tr>
+        <tr><td>Beyond compression</td><td class="us">Nothing</td><td>Resize, crop, convert, rotate, watermark, background removal, PDF tools</td></tr>
+        <tr><td>Source</td><td class="us">pngdeer, MIT</td><td>Closed</td></tr>
+      </tbody>
+    </table>
+
+    <h2>These two are barely competing</h2>
+    <p>iLoveIMG is a suite: crop thirty photos, watermark them, convert to JPG, then merge a PDF. If that is the afternoon you are having, use it — this page does exactly one thing and would leave you with the rest of the list still to do. Its free tier is also generous by the standards of server-side tools: 30 images or 200 MB in a single task, against TinyPNG's 20 images at 5 MB each.</p>
+    <p>The overlap is the single narrow job: make these images smaller. And in that job the upload is dead weight. It costs you a round trip on a slow connection, it puts a copy of your files on someone else's disk for two hours, and it imposes a per-task count that exists only because the CPU on the other end is not yours.</p>
+
+    <h2>What "deleted within two hours" means</h2>
+    <p>It means the policy says so. You cannot check it from outside, and it is the kind of statement that is true until an incident makes it interesting. Compressing in the tab sidesteps the question: there is no copy to delete, because there was never a copy. Open the network panel while a file is being processed and the only requests are the ones that loaded the page.</p>
+    <p>What you give up is the rest of their toolbox, and any file above 40 megapixels — the browser's memory ceiling.</p>
+    <p>Plan limits and prices above were read off iloveimg.com on 31 October 2026.</p>
+    <p>The same facts for <a href="/vs-tinypng/">TinyPNG</a> and <a href="/vs-squoosh/">Squoosh</a>.</p>
+  </div>
+</main>
+
+<footer>
+  <span>Compressed on your device.</span>
+  <span class="spacer"></span>
+  <a href="/licenses/">Licenses</a>
+  <a href="https://github.com/heydeer/pngdeer" rel="noopener">Source</a>
+  <a href="https://riffael.com/en/">Made by Riffael</a>
+</footer>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

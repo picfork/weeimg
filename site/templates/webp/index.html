@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PNG to WebP, free and without uploading — weeimg</title>
+<meta name="description" content="Convert PNG or JPEG to WebP in your browser, at a quality picked per image. Usually 5–6% smaller than TinyPNG's WebP at the same quality. No upload, no sign-up, no limit.">
+<link rel="canonical" href="https://weeimg.com/webp/">
+<meta property="og:title" content="PNG to WebP, free and without uploading">
+<meta property="og:description" content="Runs in your browser. No upload, no sign-up, no limit.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="weeimg">
+<meta property="og:image" content="https://weeimg.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="weeimg: smaller images, nothing uploaded">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131312" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!--i18n-->
+</head>
+<body data-output="webp">
+
+<header>
+  <a class="brand" href="/"><img src="/logo.svg" alt="weeimg" width="98" height="22"></a>
+  <nav>
+    <a href="/png/">PNG</a>
+    <a href="/jpeg/">JPEG</a>
+    <a href="/webp/" aria-current="page">WebP</a>
+  </nav>
+  <!--lang-->
+</header>
+
+<main>
+  <h1>Convert PNG or JPEG to WebP — smaller than both, at a quality picked per image.</h1>
+
+  <div class="drop" id="drop" role="button" tabindex="0" aria-describedby="drop-spec" aria-label="Drop PNG or JPEG files here, or press Enter to choose files">
+    <p class="drop-line">Drop images to convert to WebP</p>
+    <p class="drop-hint">or click to browse, or paste</p>
+    <p class="drop-spec" id="drop-spec">PNG or JPEG, up to 40 megapixels each</p>
+  </div>
+  <input type="file" id="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" multiple hidden>
+
+  <p class="privacy">Converted on this device. Your images are never uploaded.</p>
+
+  <section class="results" id="results" hidden>
+    <div class="summary">
+      <span class="total" id="total" role="status"></span>
+      <button class="btn primary" type="button" id="download-all" hidden>Download all</button>
+    </div>
+    <ul class="list" id="list"></ul>
+  </section>
+
+  <div class="prose">
+    <h2>How the WebP is chosen</h2>
+    <p>Two candidates are built for every image and the smaller one wins: the palette image stored losslessly as WebP, and a lossy WebP at the lowest quality that keeps the target. The first usually wins on icons and flat graphics, the second on photographs — and the page does not ask you which kind of image you have.</p>
+    <p>Both are scored with SSIMULACRA2 as a browser decodes them, so the comparison is against what a visitor will actually see rather than against the encoder's own idea of quality. A JPEG input becomes lossy WebP, turned upright first.</p>
+
+    <h2>When not to convert</h2>
+    <p>WebP is supported by every browser released since 2020, which covers essentially all traffic — but some desktop software, email clients and design tools still do not read it. If a file is leaving the web, keep the PNG or JPEG. WebP is also capped at 16383 pixels a side, so panoramic images stay as they are.</p>
+    <p>Converting an already good JPEG to WebP rarely saves much: it lands within about 1% of the JPEG this site would have written. Convert for the format a site asks for, not for the savings.</p>
+
+    <h2>Questions</h2>
+    <p><strong>Does transparency survive?</strong> Yes — WebP carries an alpha channel, and cut-outs keep it.</p>
+    <p><strong>Is the animation kept?</strong> No. Animated PNGs stay on <a href="/png/">the PNG page</a>; this page writes still WebP only.</p>
+    <p><strong>How big can an image be?</strong> 40 megapixels, and at most 16383 pixels a side.</p>
+  </div>
+</main>
+
+<footer>
+  <span>Converted on your device.</span>
+  <span class="spacer"></span>
+  <a href="/licenses/">Licenses</a>
+  <a href="https://github.com/heydeer/pngdeer" rel="noopener">Source</a>
+  <a href="https://riffael.com/en/">Made by Riffael</a>
+</footer>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
